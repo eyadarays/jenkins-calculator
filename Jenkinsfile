@@ -3,7 +3,7 @@
 // Works on Linux/macOS agents (sh) and Windows agents (bat).
 // Requires Node.js 20+ on the agent's PATH.
 
-def run(String command) {
+def runCommand(String command) {
     if (isUnix()) {
         sh command
     } else {
@@ -30,21 +30,21 @@ pipeline {
             steps {
                 cleanWs()
                 git url: env.REPO_URL, branch: env.BRANCH
-                run 'git log -1 --oneline'
+                runCommand('git log -1 --oneline')
             }
         }
 
         stage('Build') {
             steps {
-                run 'node --version'
-                run 'npm --version'
-                run 'npm run build'
+                runCommand('node --version')
+                runCommand('npm --version')
+                runCommand('npm run build')
             }
         }
 
         stage('Run Unit Tests') {
             steps {
-                run 'npm run test:ci'
+                runCommand('npm run test:ci')
             }
             post {
                 always {
